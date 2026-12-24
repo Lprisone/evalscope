@@ -58,10 +58,6 @@ Node.js HTTP server (TypeScript)
 {"weights":{"coverage":50,"factual":35,"format":15}}
 ```
 
-## 已知限制 / 下一步
-
-本版本是可运行的离线 MVP。不存在真实模型调用、真实 Prompt 实验、企业级并发调度、鉴权或数据库；关键词命中不等于事实正确，可能误判否定语句或同义表达。仅绑定本机回环地址，不建议直接开放公网。历史批次依赖固定 fixture 版本，修改 fixture 前应保留导出的快照。前端使用原生 JS 实现，后续可迁移 React + TypeScript，并接入 Monaco DiffEditor、真实模型适配器、SQLite、LLM-as-a-Judge、批量限流与金标人工校准。
-
 ## 发布到 GitHub
 
 在本项目目录内使用已经登录的 GitHub CLI（Mac 可通过 Homebrew 安装 `gh`）。以下命令创建新的公开仓库；不要在已有仓库内运行，不要提交真实业务数据或密钥。
@@ -75,7 +71,3 @@ gh repo create Lprisone/evalscope --public --source=. --remote=origin --push
 ```
 
 如果该名称已存在，请选择其他仓库名，不要覆盖现有仓库。
-
-## 面试演示建议
-
-介绍固定输入与版本对比的可复现性、规则评分的局限、退化样本 C05 的定位过程、人工复核与自动评分隔离、API 持久化测试。将其作为个人学习项目，准确描述 AI 辅助开发及本人理解、修改和验证的工作。
