@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {evaluate,runBatch,gsb,validateWeights} from '../src/engine.ts';import type {Case} from '../src/engine.ts';
+const cases:Case[]=JSON.parse(readFileSync(new URL('../data/cases.json',import.meta.url),'utf8'));
+test('complete candidate receives 100',()=>assert.equal(evaluate(cases[0],cases[0].candidate).score,100));
+test('forbidden claim is flagged',()=>assert.deepEqual(evaluate(cases[0],cases[0].baseline).unsupported,['无风险']));
+test('empty output scores zero',()=>assert.equal(evaluate(cases[5],' ').score,0));
+test('missing required term is recorded',()=>assert.deepEqual(evaluate(cases[4],cases[4].candidate).missing,['授权']));
+test('invalid weights rejected',()=>{assert.throws(()=>validateWeights({coverage:50,factual:50,format:1}));assert.throws(()=>validateWeights({coverage:-1,factual:80,format:21}));});
+test('GSB compares candidate with baseline',()=>{assert.equal(gsb(50,80),'Good');assert.equal(gsb(80,50),'Bad');assert.equal(gsb(80,80),'Same');});
+test('batch summary reproducible and partitions complete',()=>{const a=runBatch(cases),b=runBatch(cases);assert.deepEqual(a,b);assert.equal(a.summary.total,8);assert.equal(a.summary.good+a.summary.same+a.summary.bad,8);assert.equal(a.summary.bad,1);assert.equal(a.summary.badcases,1);});
+test('custom rubric changes score',()=>assert.notEqual(evaluate(cases[0],cases[0].baseline).score,evaluate(cases[0],cases[0].baseline,{coverage:0,factual:0,format:100}).score));
